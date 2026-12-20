@@ -1,7 +1,7 @@
 # Simple Digital Banking API
 
-Hi! I built this simple Digital Banking REST API while learning **C#**, **ASP.NET Core**, **Entity Framework Core**, and **SQLite**.  
-It lets you create Savings and Current accounts, deposit, withdraw, transfer money safely, and check transaction history — all with clear, beginner-friendly comments!
+Hi! I built this Digital Banking REST API to explore **backend development**, **API fundamentals** (RESTful APIs), **backend architecture**, and **how an application communicates with a database** — while applying core **OOP principles** to a real-world scenario.  
+I kept the codebase simple, readable, and well-commented, with proper validation rules and safe transaction handling so every part of the flow is easy to follow and maintain.
 
 ## What It Can Do
 - Create **Savings** accounts (minimum deposit & balance: `500`)
