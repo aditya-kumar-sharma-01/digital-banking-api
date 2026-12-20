@@ -1,0 +1,31 @@
+# .NET build outputs
+bin/
+obj/
+out/
+
+# Visual Studio / VS Code / Rider files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Secret / local configuration files (keep appsettings.Example.json safe to commit)
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+
+# Databases & logs
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

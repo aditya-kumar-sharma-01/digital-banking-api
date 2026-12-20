@@ -1,0 +1,70 @@
+### Simple Digital Banking API — Easy Demo Flow (No Login Needed!)
+### Run first: dotnet run --project DigitalBanking.Api
+### Or test visually in browser: http://localhost:5000/scalar/v1
+
+@baseUrl = http://localhost:5000
+
+### 1. Create a Savings Account (min deposit & min balance = 500)
+POST {{baseUrl}}/api/accounts/savings
+Content-Type: application/json
+
+{
+  "ownerName": "Aarav Sharma",
+  "initialDeposit": 1000
+}
+
+### 2. Create a Current Account (Overdraft limit = 1000)
+POST {{baseUrl}}/api/accounts/current
+Content-Type: application/json
+
+{
+  "ownerName": "Aarav Business",
+  "initialDeposit": 500
+}
+
+### 3. Get all accounts
+GET {{baseUrl}}/api/accounts
+
+### 4. Deposit 500 into Account #1
+POST {{baseUrl}}/api/accounts/1/deposit
+Content-Type: application/json
+
+{
+  "amount": 500,
+  "description": "Cash deposit"
+}
+
+### 5. Withdraw 300 from Savings Account #1
+POST {{baseUrl}}/api/accounts/1/withdraw
+Content-Type: application/json
+
+{
+  "amount": 300,
+  "description": "ATM withdrawal"
+}
+
+### 6. Withdraw 1000 from Current Account #2 (shows Polymorphism — balance becomes -500!)
+POST {{baseUrl}}/api/accounts/2/withdraw
+Content-Type: application/json
+
+{
+  "amount": 1000,
+  "description": "Overdraft demo"
+}
+
+### 7. Transfer 200 from Account #1 to Account #2
+POST {{baseUrl}}/api/accounts/transfer
+Content-Type: application/json
+
+{
+  "fromAccountId": 1,
+  "toAccountId": 2,
+  "amount": 200,
+  "description": "Transfer demo"
+}
+
+### 8. View transaction history for Account #1
+GET {{baseUrl}}/api/accounts/1/transactions
+
+### 9. Delete an account (only allowed when balance is 0.00!)
+DELETE {{baseUrl}}/api/accounts/2
